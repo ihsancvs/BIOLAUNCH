@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#030810">
+
+    <title>BIOLAUNCH | Cinematic Launch System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA MANIFEST -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- APPLICATION ICON -->
+    <link rel="icon"
+          type="image/png"
+          href="icon-192.png">
+
+    <link rel="apple-touch-icon"
+          href="icon-192.png">
+
+    <!-- APPLE IPAD / IOS SUPPORT -->
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent">
+
+    <meta name="apple-mobile-web-app-title"
+          content="BIOLAUNCH">
+
+    <meta name="mobile-web-app-capable"
+          content="yes">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         ADMIN PANEL
+    ====================================== -->
+
+    <section id="adminPanel" class="admin-panel">
+
+        <div class="admin-container">
+
+            <div class="brand">
+
+                <h1>BIOLAUNCH</h1>
+
+                <p>CINEMATIC LAUNCH SYSTEM</p>
+
+            </div>
+
+            <h2>TETAPAN MAJLIS</h2>
+
+            <!-- NAMA PERASMI -->
+
+            <div class="form-group">
+
+                <label for="namaPerasmi">
+                    NAMA PERASMI
+                </label>
+
+                <input
+                    type="text"
+                    id="namaPerasmi"
+                    placeholder="Masukkan nama perasmi">
+
+            </div>
+
+            <!-- NAMA MAJLIS -->
+
+            <div class="form-group">
+
+                <label for="namaMajlis">
+                    NAMA MAJLIS
+                </label>
+
+                <textarea
+                    id="namaMajlis"
+                    rows="3"
+                    placeholder="Masukkan nama majlis"></textarea>
+
+            </div>
+
+            <!-- MEDIA MAJLIS -->
+
+            <div class="form-group">
+
+                <label for="mediaMajlis">
+                    VIDEO / GAMBAR MAJLIS
+                </label>
+
+                <input
+                    type="file"
+                    id="mediaMajlis"
+                    accept="image/*,video/*">
+
+                <div id="mediaPreview"></div>
+
+                <p id="mediaStatus">
+                    Tiada fail dipilih
+                </p>
+
+                <button
+                    id="removeMediaBtn"
+                    class="btn-secondary">
+
+                    BUANG MEDIA
+
+                </button>
+
+            </div>
+
+            <!-- ADMIN BUTTONS -->
+
+            <div class="admin-buttons">
+
+                <button
+                    id="saveBtn"
+                    class="btn-secondary">
+
+                    SIMPAN TETAPAN
+
+                </button>
+
+                <button
+                    id="testBtn"
+                    class="btn-secondary">
+
+                    UJI GIMIK
+
+                </button>
+
+                <button
+                    id="launchBtn"
+                    class="btn-primary">
+
+                    MULAKAN GIMIK
+
+                </button>
+
+            </div>
+
+            <p id="adminStatus" role="status"></p>
+
+            <footer>
+
+                BIOLAUNCH — CINEMATIC LAUNCH SYSTEM
+
+            </footer>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         LAUNCH SCREEN
+    ====================================== -->
+
+    <section id="launchScreen"
+             class="launch-screen hidden">
+
+        <!-- ANIMATED BACKGROUND -->
+
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="grid-background"></div>
+
+        <div class="screen-overlay"></div>
+
+
+        <!-- =================================
+             PHASE 1: STANDBY
+        ================================== -->
+
+        <div id="standbyPhase" class="phase">
+
+            <div class="radar-container">
+
+                <div class="radar-ring ring-1"></div>
+
+                <div class="radar-ring ring-2"></div>
+
+                <div class="radar-ring ring-3"></div>
+
+                <div class="radar-ring ring-4"></div>
+
+                <div class="radar-sweep"></div>
+
+                <div class="radar-core"></div>
+
+            </div>
+
+            <h1 class="system-title">
+
+                SYSTEM ONLINE
+
+            </h1>
+
+            <p class="system-subtitle">
+
+                AWAITING AUTHORIZATION
+
+            </p>
+
+            <button id="scanBtn"
+                    class="scan-button">
+
+                INITIATE BIOMETRIC SCAN
+
+            </button>
+
+            <p class="touch-hint">
+
+                TOUCH TO INITIATE
+
+            </p>
+
+        </div>
+
+
+        <!-- =================================
+             PHASE 2: BIOMETRIC SCAN
+        ================================== -->
+
+        <div id="scanPhase" class="phase hidden">
+
+            <div class="scan-header">
+
+                BIOMETRIC AUTHORIZATION SYSTEM
+
+            </div>
+
+            <div class="camera-container">
+
+                <video
+                    id="cameraFeed"
+                    autoplay
+                    muted
+                    playsinline>
+                </video>
+
+                <div class="camera-overlay">
+
+                    <div class="face-target"></div>
+
+                    <div class="corner top-left"></div>
+
+                    <div class="corner top-right"></div>
+
+                    <div class="corner bottom-left"></div>
+
+                    <div class="corner bottom-right"></div>
+
+                    <div class="scan-line"></div>
+
+                    <div class="eye-target left-eye"></div>
+
+                    <div class="eye-target right-eye"></div>
+
+                </div>
+
+                <div class="camera-label">
+
+                    LIVE CAMERA FEED
+
+                </div>
+
+            </div>
+
+            <h2 id="scanTitle">
+
+                ANALYZING FACIAL FEATURES
+
+            </h2>
+
+            <div class="progress-container">
+
+                <div id="scanProgress"
+                     class="progress-bar">
+                </div>
+
+            </div>
+
+            <div id="scanPercentage">
+
+                0%
+
+            </div>
+
+            <p id="scanStatus">
+
+                INITIALIZING BIOMETRIC SCAN...
+
+            </p>
+
+        </div>
+
+
+        <!-- =================================
+             PHASE 3: ACCESS GRANTED
+        ================================== -->
+
+        <div id="verifiedPhase"
+             class="phase hidden">
+
+            <div class="verified-icon">
+
+                ✓
+
+            </div>
+
+            <h1 class="verified-title">
+
+                IDENTITY VERIFIED
+
+            </h1>
+
+            <h2 class="access-title">
+
+                ACCESS GRANTED
+
+            </h2>
+
+            <p>
+
+                AUTHORIZATION SUCCESSFUL
+
+            </p>
+
+        </div>
+
+
+        <!-- =================================
+             PHASE 4: WELCOME
+        ================================== -->
+
+        <div id="welcomePhase"
+             class="phase hidden">
+
+            <div class="welcome-decoration"></div>
+
+            <p class="welcome-label">
+
+                SELAMAT DATANG
+
+            </p>
+
+            <h1 id="displayPerasmi">
+
+                NAMA PERASMI
+
+            </h1>
+
+            <div class="glow-divider"></div>
+
+        </div>
+
+
+        <!-- =================================
+             PHASE 5: GRAND LAUNCH
+        ================================== -->
+
+        <div id="grandPhase"
+             class="phase hidden">
+
+            <div class="launch-glow"></div>
+
+            <h1 id="displayMajlis">
+
+                NAMA MAJLIS
+
+            </h1>
+
+            <div class="gold-divider"></div>
+
+            <h2 class="official-title">
+
+                KINI DIRASMIKAN
+
+            </h2>
+
+        </div>
+
+
+        <!-- =================================
+             PHASE 6: MEDIA DISPLAY
+        ================================== -->
+
+        <div id="mediaPhase"
+             class="phase hidden">
+
+            <img
+                id="finalImage"
+                class="final-media hidden"
+                alt="Gambar majlis">
+
+            <video
+                id="finalVideo"
+                class="final-media hidden"
+                playsinline>
+            </video>
+
+        </div>
+
+
+        <!-- =================================
+             OPERATOR CONTROLS
+        ================================== -->
+
+        <div class="operator-controls">
+
+            <button id="fullscreenBtn">
+
+                FULLSCREEN
+
+            </button>
+
+            <button id="resetBtn">
+
+                RESET
+
+            </button>
+
+            <button id="exitBtn">
+
+                ADMIN
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         MAIN JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+
+    <!-- =====================================
+         PWA SERVICE WORKER REGISTRATION
+    ====================================== -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker
+                    .register("./sw.js")
+
+                    .then(registration => {
+
+                        console.log(
+                            "BIOLAUNCH SERVICE WORKER REGISTERED",
+                            registration.scope
+                        );
+
+                        return navigator.serviceWorker.ready;
+
+                    })
+
+                    .then(() => {
+
+                        console.log(
+                            "BIOLAUNCH PWA READY"
+                        );
+
+                    })
+
+                    .catch(error => {
+
+                        console.error(
+                            "BIOLAUNCH SERVICE WORKER ERROR:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        } else {
+
+            console.warn(
+                "Service Worker tidak disokong oleh browser ini."
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
